@@ -1,0 +1,44 @@
+EVT-06 live API verification
+time_utc=2026-12-13T03:34:27.066023+00:00
+event=云栖创意周 2026 id=5f95b05c-6b6e-462f-a504-0de7640964f0
+
+== AC1 materials purchase vs setup ==
+purchase_count=2 names=['主舞台背景板', '主舞台投影仪']
+purchase_providers=['主办方备货', '主办方备货']
+setup_count=5 names=['主舞台背景板', '参赛项目海报', '合作方易拉宝', '主舞台投影仪', '调音台']
+setup_contestant=['参赛项目海报']
+warnings=[]
+
+== AC2 impact list and old version ==
+asset=活动群二维码 current_v=2 status=closed open_count=0
+item ref=签到引导海报 B ref_type=poster v1->v2 decision=reissue
+item ref=主视觉海报 A ref_type=poster v1->v2 decision=reprint
+old_v1 status=200 X-Version-No=1 X-Content-Sha256=7eec6561ec2d3bdecce6e90efedd30bc3e5865d56e0a39a071069cdb3aa267f0 bytes=b'QR-CODE-2026-12-V1'
+
+== AC3 approved-only usable for benefit ==
+usable_count=3 all_approved=True
+created_pending_version=5 status=draft
+pending_in_usable=False
+delivery_with_pending status=422 body={'detail': {'code': 'asset_not_approved', 'message': '只有审核通过的素材版本才能作为权益交付凭证', 'version_status': 'draft'}}
+
+== AC4 shift gaps and my shifts ==
+shifts_total=3
+gap shift=开场技术值守 required=2 assigned=1 missing=1
+gap shift=签到引导 required=2 assigned=1 missing=1
+tech_shift_count=1 first=开场技术值守 2026-12-20T01:00:00+00:00->2026-12-20T05:00:00+00:00 task=开场前 30 分钟完成投影与调音台试播 successor=沈既明
+released_count=0
+
+== AC5 device check issue and custody ==
+devices=[('主舞台投影仪', 'missing'), ('调音台', None)]
+device_issue title=主舞台投影仪 试播缺件 area=主舞台控制台 owner=周予安 severity=normal status=open
+custody_post status=201 from=陈望舒 to=陈望舒 at=2026-12-13T03:34:27.378384Z note=现场交接演练
+custody_current=03b5f662-0549-4627-9ea4-8a426000fa36 latest_to=陈望舒 logs=3
+
+== AC6 workbench ordering and completion validation ==
+counts={'total': 3, 'urgent': 1, 'open': 3}
+pinned=['主舞台一侧断电', '签到平板网络不稳', '主舞台投影仪 试播缺件']
+complete_without_fields status=422 body={'detail': {'code': 'completion_required', 'message': '处理完成必须填写处理措施和确认人', 'missing': ['measures', 'confirmed_by']}}
+
+== summary ==
+shifts_total=3 gaps=2 unresolved=3 urgent=1 pending_handovers=0
+blockers=[('主舞台一侧断电', '周予安', '主舞台')]
