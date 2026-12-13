@@ -1,0 +1,29 @@
+# EVT-06 schema 可配性验证（2026-12-13）
+# 环境：PostgreSQL 16，DATABASE_URL 的 search_path 指向 evt4568chk，DB_SCHEMA=evt4568chk
+# 口令不落盘，以下命令以 <user>:<password> 代替。
+
+$ python -c "...DROP/CREATE SCHEMA evt4568chk..."
+fresh schema evt4568chk tables=0
+
+$ python -m alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 4a63f6f9b6d3, initial schema (DB_SCHEMA)
+ALEMBIC_EXIT=0
+
+$ python -m app.seed --fixture evt06_demo --reset
+{'event_id': 'e333eb01-413f-4488-bc34-511bba4a88f0', 'person_id': '67374b49-c6d2-4ce6-9ca5-c071d947f410', 'qr_asset_id': '2f215a3a-b54b-4ea0-868a-39abbf477e19'}
+SEED_EXIT=0
+
+$ pytest -q tests
+13 passed, 1 warning in 572.61s (0:09:32)
+PYTEST_EXIT=0
+
+$ python schema_verify.py
+evt4568 tables=22
+evt4568chk tables=22
+evt4568chk alembic_version=4a63f6f9b6d3
+evt4568chk tables: alembic_version, area, asset, asset_reference, asset_version, benefit, cooperation, custody_log, device_check, event, handover, impact_item, issue, material, org, outbox_event, person, post, session, shift, shift_assignment, swap_log
+evt4568chk business_tables=21
+
+# 结论：DB_SCHEMA 改变后，表、alembic_version、seed 与测试清表全部落在新 schema；旧 evt4568 表数不变。

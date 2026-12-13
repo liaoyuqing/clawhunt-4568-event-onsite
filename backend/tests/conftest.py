@@ -13,7 +13,7 @@ BACKEND = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND))
 
 if not os.environ.get("DATABASE_URL"):
-    raise RuntimeError("测试需要 DATABASE_URL 指向 PostgreSQL 16 的 evt4568 schema")
+    raise RuntimeError("测试需要 DATABASE_URL 指向 PostgreSQL 16 的独立 schema（DB_SCHEMA）")
 
 from app.db import get_engine, get_session_factory  # noqa: E402
 from app.main import app  # noqa: E402

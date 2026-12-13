@@ -1,4 +1,4 @@
-"""initial evt4568
+"""initial schema (DB_SCHEMA)
 
 Revision ID: 4a63f6f9b6d3
 Revises: 
@@ -9,6 +9,8 @@ from typing import Sequence, Union
 from alembic import op
 import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql
+
+from app.models import SCHEMA  # noqa: E402
 
 revision: str = '4a63f6f9b6d3'
 down_revision: Union[str, None] = None
@@ -29,7 +31,7 @@ def upgrade() -> None:
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
     op.create_table('outbox_event',
     sa.Column('topic', sa.String(length=80), nullable=False),
@@ -41,7 +43,7 @@ def upgrade() -> None:
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
     op.create_table('area',
     sa.Column('event_id', sa.UUID(), nullable=False),
@@ -51,11 +53,11 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_area_event_id'), 'area', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_area_event_id'), 'area', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('org',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('name', sa.String(length=160), nullable=False),
@@ -65,11 +67,11 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_org_event_id'), 'org', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_org_event_id'), 'org', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('person',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('name', sa.String(length=80), nullable=False),
@@ -80,11 +82,11 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_person_event_id'), 'person', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_person_event_id'), 'person', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('post',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('title', sa.String(length=200), nullable=False),
@@ -94,9 +96,9 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
     op.create_table('cooperation',
     sa.Column('event_id', sa.UUID(), nullable=False),
@@ -107,12 +109,12 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
-    sa.ForeignKeyConstraint(['org_id'], ['evt4568.org.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
+    sa.ForeignKeyConstraint(['org_id'], [f'{SCHEMA}.org.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_cooperation_event_id'), 'cooperation', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_cooperation_event_id'), 'cooperation', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('material',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('name', sa.String(length=160), nullable=False),
@@ -130,13 +132,13 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['area_id'], ['evt4568.area.id'], ),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
-    sa.ForeignKeyConstraint(['keeper_id'], ['evt4568.person.id'], ),
+    sa.ForeignKeyConstraint(['area_id'], [f'{SCHEMA}.area.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
+    sa.ForeignKeyConstraint(['keeper_id'], [f'{SCHEMA}.person.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_material_event_id'), 'material', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_material_event_id'), 'material', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('session',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('area_id', sa.UUID(), nullable=True),
@@ -148,12 +150,12 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['area_id'], ['evt4568.area.id'], ),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
+    sa.ForeignKeyConstraint(['area_id'], [f'{SCHEMA}.area.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_session_event_id'), 'session', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_session_event_id'), 'session', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('benefit',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('cooperation_id', sa.UUID(), nullable=False),
@@ -164,12 +166,12 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['cooperation_id'], ['evt4568.cooperation.id'], ),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
+    sa.ForeignKeyConstraint(['cooperation_id'], [f'{SCHEMA}.cooperation.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_benefit_event_id'), 'benefit', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_benefit_event_id'), 'benefit', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('custody_log',
     sa.Column('material_id', sa.UUID(), nullable=False),
     sa.Column('keeper_from_id', sa.UUID(), nullable=True),
@@ -181,13 +183,13 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['keeper_from_id'], ['evt4568.person.id'], ),
-    sa.ForeignKeyConstraint(['keeper_to_id'], ['evt4568.person.id'], ),
-    sa.ForeignKeyConstraint(['material_id'], ['evt4568.material.id'], ),
+    sa.ForeignKeyConstraint(['keeper_from_id'], [f'{SCHEMA}.person.id'], ),
+    sa.ForeignKeyConstraint(['keeper_to_id'], [f'{SCHEMA}.person.id'], ),
+    sa.ForeignKeyConstraint(['material_id'], [f'{SCHEMA}.material.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_custody_log_material_id'), 'custody_log', ['material_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_custody_log_material_id'), 'custody_log', ['material_id'], unique=False, schema=SCHEMA)
     op.create_table('issue',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('area_id', sa.UUID(), nullable=True),
@@ -209,14 +211,14 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['area_id'], ['evt4568.area.id'], ),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
-    sa.ForeignKeyConstraint(['owner_id'], ['evt4568.person.id'], ),
-    sa.ForeignKeyConstraint(['session_id'], ['evt4568.session.id'], ),
+    sa.ForeignKeyConstraint(['area_id'], [f'{SCHEMA}.area.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
+    sa.ForeignKeyConstraint(['owner_id'], [f'{SCHEMA}.person.id'], ),
+    sa.ForeignKeyConstraint(['session_id'], [f'{SCHEMA}.session.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_issue_event_id'), 'issue', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_issue_event_id'), 'issue', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('shift',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('area_id', sa.UUID(), nullable=True),
@@ -233,13 +235,13 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['area_id'], ['evt4568.area.id'], ),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
-    sa.ForeignKeyConstraint(['session_id'], ['evt4568.session.id'], ),
+    sa.ForeignKeyConstraint(['area_id'], [f'{SCHEMA}.area.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
+    sa.ForeignKeyConstraint(['session_id'], [f'{SCHEMA}.session.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_shift_event_id'), 'shift', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_shift_event_id'), 'shift', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('asset',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('name', sa.String(length=160), nullable=False),
@@ -255,14 +257,14 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['benefit_id'], ['evt4568.benefit.id'], ),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
-    sa.ForeignKeyConstraint(['org_id'], ['evt4568.org.id'], ),
-    sa.ForeignKeyConstraint(['session_id'], ['evt4568.session.id'], ),
+    sa.ForeignKeyConstraint(['benefit_id'], [f'{SCHEMA}.benefit.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
+    sa.ForeignKeyConstraint(['org_id'], [f'{SCHEMA}.org.id'], ),
+    sa.ForeignKeyConstraint(['session_id'], [f'{SCHEMA}.session.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_asset_event_id'), 'asset', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_asset_event_id'), 'asset', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('device_check',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('material_id', sa.UUID(), nullable=False),
@@ -276,12 +278,12 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
-    sa.ForeignKeyConstraint(['issue_id'], ['evt4568.issue.id'], ),
-    sa.ForeignKeyConstraint(['material_id'], ['evt4568.material.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
+    sa.ForeignKeyConstraint(['issue_id'], [f'{SCHEMA}.issue.id'], ),
+    sa.ForeignKeyConstraint(['material_id'], [f'{SCHEMA}.material.id'], ),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('material_id', 'event_id', 'round', name='uq_device_check_round'),
-    schema='evt4568'
+    schema=SCHEMA
     )
     op.create_table('handover',
     sa.Column('event_id', sa.UUID(), nullable=False),
@@ -296,14 +298,14 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
-    sa.ForeignKeyConstraint(['from_shift_id'], ['evt4568.shift.id'], ),
-    sa.ForeignKeyConstraint(['next_owner_id'], ['evt4568.person.id'], ),
-    sa.ForeignKeyConstraint(['to_shift_id'], ['evt4568.shift.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
+    sa.ForeignKeyConstraint(['from_shift_id'], [f'{SCHEMA}.shift.id'], ),
+    sa.ForeignKeyConstraint(['next_owner_id'], [f'{SCHEMA}.person.id'], ),
+    sa.ForeignKeyConstraint(['to_shift_id'], [f'{SCHEMA}.shift.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_handover_event_id'), 'handover', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_handover_event_id'), 'handover', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('shift_assignment',
     sa.Column('shift_id', sa.UUID(), nullable=False),
     sa.Column('person_id', sa.UUID(), nullable=False),
@@ -314,15 +316,15 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['person_id'], ['evt4568.person.id'], ),
-    sa.ForeignKeyConstraint(['shift_id'], ['evt4568.shift.id'], ),
-    sa.ForeignKeyConstraint(['successor_person_id'], ['evt4568.person.id'], ),
+    sa.ForeignKeyConstraint(['person_id'], [f'{SCHEMA}.person.id'], ),
+    sa.ForeignKeyConstraint(['shift_id'], [f'{SCHEMA}.shift.id'], ),
+    sa.ForeignKeyConstraint(['successor_person_id'], [f'{SCHEMA}.person.id'], ),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('shift_id', 'person_id', name='uq_shift_person'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_shift_assignment_person_id'), 'shift_assignment', ['person_id'], unique=False, schema='evt4568')
-    op.create_index(op.f('ix_evt4568_shift_assignment_shift_id'), 'shift_assignment', ['shift_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_shift_assignment_person_id'), 'shift_assignment', ['person_id'], unique=False, schema=SCHEMA)
+    op.create_index(op.f(f'ix_{SCHEMA}_shift_assignment_shift_id'), 'shift_assignment', ['shift_id'], unique=False, schema=SCHEMA)
     op.create_table('swap_log',
     sa.Column('shift_id', sa.UUID(), nullable=False),
     sa.Column('from_person_id', sa.UUID(), nullable=False),
@@ -334,13 +336,13 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['from_person_id'], ['evt4568.person.id'], ),
-    sa.ForeignKeyConstraint(['shift_id'], ['evt4568.shift.id'], ),
-    sa.ForeignKeyConstraint(['to_person_id'], ['evt4568.person.id'], ),
+    sa.ForeignKeyConstraint(['from_person_id'], [f'{SCHEMA}.person.id'], ),
+    sa.ForeignKeyConstraint(['shift_id'], [f'{SCHEMA}.shift.id'], ),
+    sa.ForeignKeyConstraint(['to_person_id'], [f'{SCHEMA}.person.id'], ),
     sa.PrimaryKeyConstraint('id'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_swap_log_shift_id'), 'swap_log', ['shift_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_swap_log_shift_id'), 'swap_log', ['shift_id'], unique=False, schema=SCHEMA)
     op.create_table('asset_version',
     sa.Column('asset_id', sa.UUID(), nullable=False),
     sa.Column('version_no', sa.Integer(), nullable=False),
@@ -356,12 +358,12 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['asset_id'], ['evt4568.asset.id'], ),
+    sa.ForeignKeyConstraint(['asset_id'], [f'{SCHEMA}.asset.id'], ),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('asset_id', 'version_no', name='uq_asset_version_no'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_asset_version_asset_id'), 'asset_version', ['asset_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_asset_version_asset_id'), 'asset_version', ['asset_id'], unique=False, schema=SCHEMA)
     op.create_table('asset_reference',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('asset_id', sa.UUID(), nullable=False),
@@ -375,14 +377,14 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['asset_id'], ['evt4568.asset.id'], ),
-    sa.ForeignKeyConstraint(['asset_version_id'], ['evt4568.asset_version.id'], ),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
+    sa.ForeignKeyConstraint(['asset_id'], [f'{SCHEMA}.asset.id'], ),
+    sa.ForeignKeyConstraint(['asset_version_id'], [f'{SCHEMA}.asset_version.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('asset_id', 'asset_version_id', 'ref_type', 'ref_id', name='uq_asset_ref'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_asset_reference_event_id'), 'asset_reference', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_asset_reference_event_id'), 'asset_reference', ['event_id'], unique=False, schema=SCHEMA)
     op.create_table('impact_item',
     sa.Column('event_id', sa.UUID(), nullable=False),
     sa.Column('asset_id', sa.UUID(), nullable=False),
@@ -397,58 +399,58 @@ def upgrade() -> None:
     sa.Column('created_by', sa.String(length=80), nullable=True),
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('deleted_at', sa.DateTime(timezone=True), nullable=True),
-    sa.ForeignKeyConstraint(['asset_id'], ['evt4568.asset.id'], ),
-    sa.ForeignKeyConstraint(['current_version_id'], ['evt4568.asset_version.id'], ),
-    sa.ForeignKeyConstraint(['event_id'], ['evt4568.event.id'], ),
-    sa.ForeignKeyConstraint(['reference_id'], ['evt4568.asset_reference.id'], ),
-    sa.ForeignKeyConstraint(['referenced_version_id'], ['evt4568.asset_version.id'], ),
+    sa.ForeignKeyConstraint(['asset_id'], [f'{SCHEMA}.asset.id'], ),
+    sa.ForeignKeyConstraint(['current_version_id'], [f'{SCHEMA}.asset_version.id'], ),
+    sa.ForeignKeyConstraint(['event_id'], [f'{SCHEMA}.event.id'], ),
+    sa.ForeignKeyConstraint(['reference_id'], [f'{SCHEMA}.asset_reference.id'], ),
+    sa.ForeignKeyConstraint(['referenced_version_id'], [f'{SCHEMA}.asset_version.id'], ),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('reference_id', 'current_version_id', name='uq_impact_ref_version'),
-    schema='evt4568'
+    schema=SCHEMA
     )
-    op.create_index(op.f('ix_evt4568_impact_item_event_id'), 'impact_item', ['event_id'], unique=False, schema='evt4568')
+    op.create_index(op.f(f'ix_{SCHEMA}_impact_item_event_id'), 'impact_item', ['event_id'], unique=False, schema=SCHEMA)
     # ### end Alembic commands ###
 
 
 def downgrade() -> None:
     # ### commands auto generated by Alembic - please adjust! ###
-    op.drop_index(op.f('ix_evt4568_impact_item_event_id'), table_name='impact_item', schema='evt4568')
-    op.drop_table('impact_item', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_asset_reference_event_id'), table_name='asset_reference', schema='evt4568')
-    op.drop_table('asset_reference', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_asset_version_asset_id'), table_name='asset_version', schema='evt4568')
-    op.drop_table('asset_version', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_swap_log_shift_id'), table_name='swap_log', schema='evt4568')
-    op.drop_table('swap_log', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_shift_assignment_shift_id'), table_name='shift_assignment', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_shift_assignment_person_id'), table_name='shift_assignment', schema='evt4568')
-    op.drop_table('shift_assignment', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_handover_event_id'), table_name='handover', schema='evt4568')
-    op.drop_table('handover', schema='evt4568')
-    op.drop_table('device_check', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_asset_event_id'), table_name='asset', schema='evt4568')
-    op.drop_table('asset', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_shift_event_id'), table_name='shift', schema='evt4568')
-    op.drop_table('shift', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_issue_event_id'), table_name='issue', schema='evt4568')
-    op.drop_table('issue', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_custody_log_material_id'), table_name='custody_log', schema='evt4568')
-    op.drop_table('custody_log', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_benefit_event_id'), table_name='benefit', schema='evt4568')
-    op.drop_table('benefit', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_session_event_id'), table_name='session', schema='evt4568')
-    op.drop_table('session', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_material_event_id'), table_name='material', schema='evt4568')
-    op.drop_table('material', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_cooperation_event_id'), table_name='cooperation', schema='evt4568')
-    op.drop_table('cooperation', schema='evt4568')
-    op.drop_table('post', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_person_event_id'), table_name='person', schema='evt4568')
-    op.drop_table('person', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_org_event_id'), table_name='org', schema='evt4568')
-    op.drop_table('org', schema='evt4568')
-    op.drop_index(op.f('ix_evt4568_area_event_id'), table_name='area', schema='evt4568')
-    op.drop_table('area', schema='evt4568')
-    op.drop_table('outbox_event', schema='evt4568')
-    op.drop_table('event', schema='evt4568')
+    op.drop_index(op.f(f'ix_{SCHEMA}_impact_item_event_id'), table_name='impact_item', schema=SCHEMA)
+    op.drop_table('impact_item', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_asset_reference_event_id'), table_name='asset_reference', schema=SCHEMA)
+    op.drop_table('asset_reference', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_asset_version_asset_id'), table_name='asset_version', schema=SCHEMA)
+    op.drop_table('asset_version', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_swap_log_shift_id'), table_name='swap_log', schema=SCHEMA)
+    op.drop_table('swap_log', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_shift_assignment_shift_id'), table_name='shift_assignment', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_shift_assignment_person_id'), table_name='shift_assignment', schema=SCHEMA)
+    op.drop_table('shift_assignment', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_handover_event_id'), table_name='handover', schema=SCHEMA)
+    op.drop_table('handover', schema=SCHEMA)
+    op.drop_table('device_check', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_asset_event_id'), table_name='asset', schema=SCHEMA)
+    op.drop_table('asset', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_shift_event_id'), table_name='shift', schema=SCHEMA)
+    op.drop_table('shift', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_issue_event_id'), table_name='issue', schema=SCHEMA)
+    op.drop_table('issue', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_custody_log_material_id'), table_name='custody_log', schema=SCHEMA)
+    op.drop_table('custody_log', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_benefit_event_id'), table_name='benefit', schema=SCHEMA)
+    op.drop_table('benefit', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_session_event_id'), table_name='session', schema=SCHEMA)
+    op.drop_table('session', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_material_event_id'), table_name='material', schema=SCHEMA)
+    op.drop_table('material', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_cooperation_event_id'), table_name='cooperation', schema=SCHEMA)
+    op.drop_table('cooperation', schema=SCHEMA)
+    op.drop_table('post', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_person_event_id'), table_name='person', schema=SCHEMA)
+    op.drop_table('person', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_org_event_id'), table_name='org', schema=SCHEMA)
+    op.drop_table('org', schema=SCHEMA)
+    op.drop_index(op.f(f'ix_{SCHEMA}_area_event_id'), table_name='area', schema=SCHEMA)
+    op.drop_table('area', schema=SCHEMA)
+    op.drop_table('outbox_event', schema=SCHEMA)
+    op.drop_table('event', schema=SCHEMA)
     # ### end Alembic commands ###

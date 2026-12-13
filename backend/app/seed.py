@@ -9,8 +9,9 @@ from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import text
 
-from .db import get_engine, get_session_factory
+from .db import ensure_schema, get_session_factory
 from .models import (
+    SCHEMA,
     Area,
     Asset,
     AssetReference,
@@ -41,7 +42,7 @@ def reset(session) -> None:
         "person", "cooperation", "org", "session", "area", "event",
     ]
     for table in tables:
-        session.execute(text(f'TRUNCATE TABLE "{table}" CASCADE'))
+        session.execute(text(f'TRUNCATE TABLE "{SCHEMA}"."{table}" CASCADE'))
     session.commit()
 
 
@@ -251,8 +252,7 @@ def main() -> None:
     parser.add_argument("--fixture", default="evt06_demo")
     parser.add_argument("--reset", action="store_true")
     args = parser.parse_args()
-    with get_engine().begin() as conn:
-        conn.execute(text("CREATE SCHEMA IF NOT EXISTS evt4568"))
+    ensure_schema()
     session = get_session_factory()()
     try:
         if args.reset:

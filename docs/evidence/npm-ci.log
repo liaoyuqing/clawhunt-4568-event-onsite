@@ -1,0 +1,11 @@
+# 干净前端目录 npm ci 验证（2026-12-13，package-lock 从 registry 重建）
+$ npm ci --ignore-scripts
+added 70 packages in 7s
+7 packages are looking for funding
+NPMCI_EXIT=0
+$ npm run build
+vite v5.4.11 building for production...
+✓ 44 modules transformed.
+✓ built in 572ms
+BUILD_EXIT=0
+# package-lock.json 与 package.json 严格一致，resolved 全部为 https://registry.npmjs.org/ 地址。

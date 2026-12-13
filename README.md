@@ -21,7 +21,7 @@
 ```
 backend/
   app/             FastAPI 应用（models、routers、store、seed）
-  migrations/      Alembic 迁移，schema 固定为 DB_SCHEMA（默认 evt4568）
+  migrations/      Alembic 迁移，表 schema 由 DB_SCHEMA 决定（默认 evt4568）
   tests/           pytest，连真实 PostgreSQL 16，每个用例独立事务/清表
 frontend/          Vite + React 18 + TypeScript，HashRouter
 docs/INTEGRATION.md  与 EVT-01/03/05/07/09 的对接点、接口桩与替换方式
@@ -58,7 +58,7 @@ uvicorn app.main:app --host <bind-host> --port 8000
 
 ```bash
 cd frontend
-npm install
+npm ci            # 使用随仓库提交的 package-lock.json；也可 npm install
 npm run build     # tsc --noEmit && vite build，产物直接写入 backend/app/static
 ```
 
@@ -81,7 +81,7 @@ pytest -q tests
 
 - 素材文件默认写 `backend/var/assets/`，可用 `ASSET_STORE_DIR` 指向挂载盘或对象存储同步目录；`LocalAssetStore` 写入前算 sha256，同名不覆盖，新版本新文件。
 - 换版只追加 `asset_version.version_no`，不更新旧行；旧版本文件与 sha256 永久保留，因此影响清单可以追溯到“当时那张图”。
-- 迁移只创建 `DB_SCHEMA` 指定 schema 内的表（`evt4568` 默认），不写 public。
+- 迁移只创建 `DB_SCHEMA` 指定 schema 内的表（`evt4568` 默认），不写 public。`app/models.py` 的 SQLAlchemy 元数据、Alembic 迁移与 pytest 清表共用同一个 `DB_SCHEMA`，换名会在新 schema 真实建表；`DATABASE_URL` 的 `search_path` 应与 `DB_SCHEMA` 一致。
 
 ## 与其它 EVT 工单的对接
 
