@@ -25,6 +25,7 @@ backend/
   tests/           pytest，连真实 PostgreSQL 16，每个用例独立事务/清表
 frontend/          Vite + React 18 + TypeScript，HashRouter
 docs/INTEGRATION.md  与 EVT-01/03/05/07/09 的对接点、接口桩与替换方式
+docs/screenshots/    12 张桌面与 375px 手机竖屏实测截图（说明见其中 README）
 ```
 
 ## 运行环境
